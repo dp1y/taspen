@@ -1,0 +1,266 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── TASPEN Brand Tokens ──
+   Extracted from tdes.taspen.co.id + official TASPEN branding
+   Sidebar bg:     #16253A  (very dark navy)
+   Active item:    #E8A020  (TASPEN gold/amber)
+   Primary blue:   #2574B0  (TASPEN primary)
+   Dark blue:      #1A5B8F
+   Page bg:        #F0F2F5
+   Table hdr:      #2574B0
+   Gold text:      #E8A020
+─────────────────────────────── */
+
+@layer base {
+    body {
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        @apply antialiased text-slate-800 bg-[#F0F2F5];
+    }
+    [x-cloak] { display: none !important; }
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+}
+
+@layer components {
+
+    /* ══════════════════════════════════════
+       SIDEBAR  — matches tdes.taspen.co.id
+    ══════════════════════════════════════ */
+    #sidebar {
+        position: fixed;
+        top: 0; left: 0; bottom: 0;
+        z-index: 50;
+        display: flex;
+        flex-direction: column;
+        background: #16253A;
+        width: 52px;
+        overflow: hidden;
+        transition: width 200ms cubic-bezier(.4,0,.2,1);
+        box-shadow: 2px 0 12px rgba(0,0,0,.35);
+    }
+    #sidebar.expanded { width: 220px; }
+
+    /* Labels & logo text: hidden collapsed, fade in on expand */
+    #sidebar .nav-label,
+    #sidebar .logo-text {
+        white-space: nowrap;
+        overflow: hidden;
+        opacity: 0;
+        transition: opacity 100ms ease 60ms;
+    }
+    #sidebar.expanded .nav-label,
+    #sidebar.expanded .logo-text { opacity: 1; }
+
+    /* ── Nav items ── */
+    .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 14px;
+        margin: 2px 6px;
+        border-radius: 6px;
+        color: #8ca9c9;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 150ms, color 150ms;
+        text-decoration: none;
+        min-width: 0;
+    }
+    .nav-item:hover {
+        background: rgba(255,255,255,.08);
+        color: #ffffff;
+    }
+    /* Active item: gold background, dark text (exactly like tdes screenshot) */
+    .nav-item.active {
+        background: #E8A020;
+        color: #16253A;
+        font-weight: 700;
+    }
+    .nav-item.active i,
+    .nav-item.active svg { color: #16253A; }
+    .nav-item i { font-size: 18px; flex-shrink: 0; min-width: 20px; }
+
+    /* ── Sidebar section divider ── */
+    .sidebar-divider {
+        height: 1px;
+        background: rgba(255,255,255,.08);
+        margin: 6px 10px;
+    }
+
+    /* ══════════════════════════════════════
+       MAIN LAYOUT
+    ══════════════════════════════════════ */
+    .main-content { margin-left: 52px; }
+
+    /* ══════════════════════════════════════
+       TOP HEADER — bright TASPEN blue bar
+    ══════════════════════════════════════ */
+    .top-header {
+        background: #2574B0;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        padding: 0 20px;
+        gap: 12px;
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        box-shadow: 0 2px 8px rgba(37,116,176,.3);
+    }
+    .top-header .breadcrumb {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: rgba(255,255,255,.85);
+        font-size: 12px;
+        font-weight: 500;
+    }
+    .top-header .breadcrumb .current {
+        color: #ffffff;
+        font-weight: 700;
+    }
+    .top-header .breadcrumb .sep { color: rgba(255,255,255,.4); }
+
+    /* ══════════════════════════════════════
+       CARDS
+    ══════════════════════════════════════ */
+    .card {
+        @apply bg-white rounded-lg border border-slate-200/80 shadow-sm;
+    }
+
+    /* Stat card: white card, left colored border, no icon box */
+    .stat-card {
+        background: white;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+        border-left: 4px solid;
+        padding: 16px 18px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        box-shadow: 0 1px 4px rgba(0,0,0,.06);
+    }
+    .stat-card-blue   { border-left-color: #2574B0; }
+    .stat-card-gold   { border-left-color: #E8A020; }
+    .stat-card-red    { border-left-color: #DC2626; }
+    .stat-card-green  { border-left-color: #16A34A; }
+
+    .stat-card .stat-icon {
+        width: 44px; height: 44px;
+        border-radius: 8px;
+        display: flex; align-items: center; justify-content: center;
+        flex-shrink: 0;
+    }
+    .stat-card-blue   .stat-icon { background: #EBF4FC; color: #2574B0; }
+    .stat-card-gold   .stat-icon { background: #FEF3E2; color: #E8A020; }
+    .stat-card-red    .stat-icon { background: #FEF2F2; color: #DC2626; }
+    .stat-card-green  .stat-icon { background: #F0FDF4; color: #16A34A; }
+
+    /* ══════════════════════════════════════
+       BADGES / STATUS PILLS
+    ══════════════════════════════════════ */
+    .badge {
+        @apply inline-flex items-center px-2.5 py-0.5 rounded text-xs font-semibold;
+    }
+    .status-submitted  { @apply badge bg-blue-100 text-blue-700; }
+    .status-processing { @apply badge bg-amber-100 text-amber-700; }
+    .status-done       { @apply badge bg-emerald-100 text-emerald-700; }
+    .status-rejected   { @apply badge bg-red-100 text-red-700; }
+    .priority-high   { @apply badge bg-red-100 text-red-700; }
+    .priority-medium { @apply badge bg-amber-100 text-amber-700; }
+    .priority-low    { @apply badge bg-slate-100 text-slate-600; }
+    .condition-baik         { @apply badge bg-emerald-100 text-emerald-700; }
+    .condition-rusak-ringan { @apply badge bg-amber-100 text-amber-700; }
+    .condition-rusak-berat  { @apply badge bg-red-100 text-red-700; }
+    .condition-tidak-aktif  { @apply badge bg-slate-100 text-slate-500; }
+
+    /* ══════════════════════════════════════
+       FORM CONTROLS
+    ══════════════════════════════════════ */
+    .input {
+        @apply block w-full rounded-md border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900
+               placeholder:text-slate-400 shadow-sm
+               focus:outline-none focus:ring-2 focus:border-[#2574B0] transition;
+        --tw-ring-color: rgba(37,116,176,.2);
+    }
+    .select {
+        @apply block w-full rounded-md border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900
+               shadow-sm focus:outline-none focus:ring-2 focus:border-[#2574B0] transition;
+        --tw-ring-color: rgba(37,116,176,.2);
+    }
+    .form-label { @apply block text-xs font-semibold text-slate-600 mb-1.5; }
+
+    /* ══════════════════════════════════════
+       BUTTONS
+    ══════════════════════════════════════ */
+    .btn-primary {
+        @apply inline-flex items-center gap-2 px-4 py-2.5 text-white text-sm font-semibold rounded-md shadow-sm transition-colors;
+        background: #2574B0;
+    }
+    .btn-primary:hover { background: #1A5B8F; }
+
+    .btn-gold {
+        @apply inline-flex items-center gap-2 px-4 py-2.5 text-white text-sm font-semibold rounded-md shadow-sm transition-colors;
+        background: #E8A020;
+    }
+    .btn-gold:hover { background: #c8881a; }
+
+    .btn-secondary {
+        @apply inline-flex items-center gap-2 px-4 py-2.5 bg-slate-100 hover:bg-slate-200
+               text-slate-700 text-sm font-semibold rounded-md transition-colors;
+    }
+    .btn-danger {
+        @apply inline-flex items-center gap-2 px-4 py-2.5 bg-red-600 hover:bg-red-700
+               text-white text-sm font-semibold rounded-md shadow-sm transition-colors;
+    }
+    .btn-success {
+        @apply inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700
+               text-white text-sm font-semibold rounded-md shadow-sm transition-colors;
+    }
+    .btn-sm {
+        @apply inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded transition-colors;
+    }
+
+    /* ══════════════════════════════════════
+       DATA TABLE — TASPEN tdes style
+       Blue header row, alternating light rows
+    ══════════════════════════════════════ */
+    .data-table { @apply min-w-full border-collapse; }
+    .data-table thead tr { background: #2574B0; }
+    .data-table thead th {
+        @apply px-4 py-3 text-left text-xs font-bold text-white uppercase tracking-wider;
+        white-space: nowrap;
+    }
+    .data-table tbody tr {
+        @apply border-b border-slate-100 transition-colors;
+    }
+    .data-table tbody tr:nth-child(even) { background: #F7FAFD; }
+    .data-table tbody tr:hover { background: #EBF4FC; }
+    .data-table tbody td { @apply px-4 py-3 text-sm text-slate-700; }
+
+    /* ══════════════════════════════════════
+       PAGE LAYOUT HELPERS
+    ══════════════════════════════════════ */
+    .page-header   { @apply flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4; }
+    .page-title    { @apply text-sm font-bold text-slate-800 uppercase tracking-wide; }
+    .page-subtitle { @apply text-xs text-slate-500 mt-0.5; }
+
+    /* Sub-header bar below main top-header — white with blue bottom border */
+    .sub-header {
+        background: white;
+        border-bottom: 3px solid #2574B0;
+        padding: 8px 20px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #2574B0;
+    }
+}
